@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint | Greenfield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-mark">G</div>
+
+            <div>
+                <strong>Greenfield</strong>
+                <small>Public School</small>
+            </div>
+        </div>
+
+        <nav>
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="index.html" class="nav-item">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="complaints.html" class="nav-item">
+                <span>▣</span> My Complaints
+            </a>
+
+            <a href="submit.html" class="nav-item active">
+                <span>＋</span> Submit Complaint
+            </a>
+
+            <a href="guidelines.html" class="nav-item">
+                <span>?</span> Guidelines
+            </a>
+
+            <a href="contact.html" class="nav-item">
+                <span>☎</span> Contact
+            </a>
+
+            <p class="nav-heading admin-heading">ADMINISTRATION</p>
+
+            <a href="admin.html" class="nav-item">
+                <span>▤</span> Admin Dashboard
+            </a>
+
+        </nav>
+
+        <a href="#" class="logout">↪ &nbsp; Logout</a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="top-navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="complaints.html">My Complaints</a>
+                <a href="submit.html" class="active">Submit Complaint</a>
+                <a href="guidelines.html">Guidelines</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="user-area">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">AS</div>
+
+                <div class="user-info">
+                    <strong>Hi, Aarav</strong>
+                    <small>Class 10-B</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <div class="form-container">
+
+                <!-- STEPS -->
+                <div class="steps">
+
+                    <div class="step active">
+                        <span>1</span>
+                        Fill Details
+                    </div>
+
+                    <div class="step-line"></div>
+
+                    <div class="step">
+                        <span>2</span>
+                        Review
+                    </div>
+
+                    <div class="step-line"></div>
+
+                    <div class="step">
+                        <span>3</span>
+                        Confirmation
+                    </div>
+
+                </div>
+
+
+                <!-- FORM CARD -->
+                <div class="card form-card">
+
+                    <h2>Submit a Complaint</h2>
+
+                    <p class="form-description">
+                        Provide the details below to report the issue.
+                    </p>
+
+
+                    <form id="complaintForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Student Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentName"
+                                    value="Aarav Sharma"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Class
+                                </label>
+
+                                <select id="studentClass">
+
+                                    <option>10-B</option>
+                                    <option>10-A</option>
+                                    <option>9-A</option>
+                                    <option>9-B</option>
+                                    <option>8-A</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Category
+                                </label>
+
+                                <select id="category">
+
+                                    <option>Classroom Issue</option>
+                                    <option>Maintenance</option>
+                                    <option>Infrastructure</option>
+                                    <option>Hygiene</option>
+                                    <option>Electrical Issue</option>
+                                    <option>Safety</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Priority <span>(Optional)</span>
+                                </label>
+
+                                <select id="priority">
+
+                                    <option>High</option>
+                                    <option selected>Medium</option>
+                                    <option>Low</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label>Title</label>
+
+                                <input
+                                    type="text"
+                                    id="title"
+                                    placeholder="Example: Broken Chair in Room 203"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label>Description</label>
+
+                                <textarea
+                                    id="description"
+                                    maxlength="500"
+                                    placeholder="Describe the issue in detail..."
+                                    required
+                                ></textarea>
+
+                                <div class="character-count">
+                                    <span id="characterCount">0</span>/500
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label>
+                                    Upload Photo <span>(Optional)</span>
+                                </label>
+
+                                <label class="upload-box">
+
+                                    <span class="upload-icon">＋</span>
+
+                                    <span id="fileName">
+                                        Add another photo
+                                    </span>
+
+                                    <input
+                                        type="file"
+                                        id="photo"
+                                        accept="image/*"
+                                        hidden
+                                    >
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <a
+                                href="index.html"
+                                class="btn cancel-btn"
+                            >
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn primary-btn"
+                            >
+                                Review Complaint →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

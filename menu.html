@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CampusBite | Menu</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>
+                CampusBite
+            </span>
+
+        </a>
+
+
+        <nav class="navbar">
+
+            <a href="index.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-house"></i>
+                Home
+
+            </a>
+
+
+            <a href="menu.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-burger"></i>
+                Menu
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-link cart-link">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart
+
+                <span class="cart-count">
+                    0
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="student-profile">
+
+            <div class="avatar">
+                A
+            </div>
+
+            <span>
+                Ali
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- MENU -->
+
+<section class="page-section">
+
+    <div class="container">
+
+
+        <div class="page-heading">
+
+            <span class="section-label">
+                TODAY'S MENU
+            </span>
+
+            <h1>
+                What are you hungry for?
+            </h1>
+
+            <p>
+                Choose your food before the break rush.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="food-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="food-search"
+                placeholder="Search food..."
+                oninput="filterFoods()"
+            >
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <div class="food-filters">
+
+            <button
+                class="food-filter active"
+                onclick="filterCategory('All', this)"
+            >
+                All
+            </button>
+
+
+            <button
+                class="food-filter"
+                onclick="filterCategory('Meals', this)"
+            >
+                🍱 Meals
+            </button>
+
+
+            <button
+                class="food-filter"
+                onclick="filterCategory('Snacks', this)"
+            >
+                🍟 Snacks
+            </button>
+
+
+            <button
+                class="food-filter"
+                onclick="filterCategory('Drinks', this)"
+            >
+                🥤 Drinks
+            </button>
+
+
+            <button
+                class="food-filter"
+                onclick="filterCategory('Healthy', this)"
+            >
+                🍎 Healthy
+            </button>
+
+        </div>
+
+
+        <!-- FOOD GRID -->
+
+        <div class="food-grid menu-grid"
+             id="menu-foods">
+
+            <!-- JavaScript -->
+
+        </div>
+
+
+        <div class="no-food-results"
+             id="no-food-results">
+
+            <i class="fa-solid fa-utensils"></i>
+
+            <h3>
+                No food found
+            </h3>
+
+            <p>
+                Try another search or category.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-bottom-nav">
+
+    <a href="index.html"
+       class="mobile-nav-item">
+
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+
+    </a>
+
+
+    <a href="menu.html"
+       class="mobile-nav-item active">
+
+        <i class="fa-solid fa-burger"></i>
+        <span>Menu</span>
+
+    </a>
+
+
+    <a href="cart.html"
+       class="mobile-nav-item">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+
+    </a>
+
+</nav>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

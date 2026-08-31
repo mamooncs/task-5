@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Greenfield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-mark">G</div>
+
+            <div>
+                <strong>Greenfield</strong>
+                <small>Public School</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <p class="nav-heading">
+                ADMINISTRATION
+            </p>
+
+            <a href="admin.html" class="nav-item active">
+                <span>▣</span>
+                Dashboard
+            </a>
+
+            <a href="complaints.html" class="nav-item">
+                <span>▤</span>
+                All Complaints
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <span>⌂</span>
+                Student Portal
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◈</span>
+                Categories
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>♙</span>
+                Users
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>▥</span>
+                Reports
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="top-navigation">
+
+                <a href="admin.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="complaints.html">
+                    All Complaints
+                </a>
+
+                <a href="index.html">
+                    Student Portal
+                </a>
+
+            </div>
+
+
+            <div class="user-area">
+
+                <div class="avatar">
+                    MR
+                </div>
+
+                <div class="user-info">
+                    <strong>Mr. R. Sharma</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <div class="admin-heading-area">
+
+                <div>
+
+                    <h1 class="page-title">
+                        All Complaints
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Review and manage student complaints.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        ▣
+                    </div>
+
+                    <div>
+                        <h2>24</h2>
+                        <p>Total Complaints</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ◷
+                    </div>
+
+                    <div>
+                        <h2>7</h2>
+                        <p>Pending</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ◉
+                    </div>
+
+                    <div>
+                        <h2>9</h2>
+                        <p>In Progress</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <h2>8</h2>
+                        <p>Resolved</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN TABLE -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>Complaint Management</h3>
+
+                        <p>
+                            Review and manage all student complaints.
+                        </p>
+
+                    </div>
+
+
+                    <div class="filters">
+
+                        <select id="adminCategoryFilter">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option>
+                                Classroom Issue
+                            </option>
+
+                            <option>
+                                Maintenance
+                            </option>
+
+                            <option>
+                                Infrastructure
+                            </option>
+
+                            <option>
+                                Hygiene
+                            </option>
+
+                            <option>
+                                Electrical Issue
+                            </option>
+
+                        </select>
+
+                        <select>
+
+                            <option>
+                                All Status
+                            </option>
+
+                            <option>
+                                Pending
+                            </option>
+
+                            <option>
+                                In Progress
+                            </option>
+
+                            <option>
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>CMP-2025-00025</td>
+
+                                <td>
+                                    Broken Chair in Room 203
+                                </td>
+
+                                <td>
+                                    Aarav Sharma
+                                </td>
+
+                                <td>
+                                    Classroom Issue
+                                </td>
+
+                                <td>
+                                    <span class="priority high">
+                                        ● High
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+                                    12 May 2025
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00024</td>
+
+                                <td>
+                                    Water Leakage in Corridor
+                                </td>
+
+                                <td>
+                                    Riya Patel
+                                </td>
+
+                                <td>
+                                    Maintenance
+                                </td>
+
+                                <td>
+                                    <span class="priority medium">
+                                        ● Medium
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    10 May 2025
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00023</td>
+
+                                <td>
+                                    Flickering Lights in Lab
+                                </td>
+
+                                <td>
+                                    Kabir Singh
+                                </td>
+
+                                <td>
+                                    Electrical Issue
+                                </td>
+
+                                <td>
+                                    <span class="priority high">
+                                        ● High
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status progress">
+                                        In Progress
+                                    </span>
+                                </td>
+
+                                <td>
+                                    08 May 2025
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00022</td>
+
+                                <td>
+                                    Broken Window in Library
+                                </td>
+
+                                <td>
+                                    Sara Ali
+                                </td>
+
+                                <td>
+                                    Infrastructure
+                                </td>
+
+                                <td>
+                                    <span class="priority medium">
+                                        ● Medium
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    05 May 2025
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00021</td>
+
+                                <td>
+                                    Dirty Washroom
+                                </td>
+
+                                <td>
+                                    Arjun Mehta
+                                </td>
+
+                                <td>
+                                    Hygiene
+                                </td>
+
+                                <td>
+                                    <span class="priority low">
+                                        ● Low
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    05 May 2025
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield Public School - Complaint Portal</title>
+
+<style>
+/* =========================
+   RESET & VARIABLES
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #111f72;
+    --blue: #273b9f;
+    --light-blue: #edf4ff;
+    --sky: #4e8df7;
+    --green: #20a858;
+    --orange: #f4a524;
+    --purple: #814bc3;
+    --red: #ef4444;
+    --text: #202638;
+    --muted: #788096;
+    --border: #e7e9f0;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --shadow: 0 4px 18px rgba(22, 34, 75, 0.08);
+    --radius: 12px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 235px;
+    background: var(--navy);
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    transition: transform .3s ease;
+}
+
+.logo {
+    height: 72px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    background: white;
+    color: var(--navy);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.logo strong {
+    display: block;
+    font-size: 13px;
+}
+
+.logo small {
+    font-size: 9px;
+    opacity: .7;
+}
+
+.nav {
+    padding: 22px 12px;
+}
+
+.nav-title {
+    color: rgba(255,255,255,.4);
+    text-transform: uppercase;
+    font-size: 9px;
+    padding: 0 13px 10px;
+}
+
+.nav a {
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: rgba(255,255,255,.12);
+    color: white;
+}
+
+.nav-icon {
+    width: 18px;
+    text-align: center;
+}
+
+.logout {
+    position: absolute;
+    bottom: 20px;
+    left: 12px;
+    right: 12px;
+}
+
+/* =========================
+   MAIN
+========================= */
+.main {
+    margin-left: 235px;
+    width: calc(100% - 235px);
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.top-links {
+    display: flex;
+    gap: 30px;
+}
+
+.top-links span {
+    font-size: 11px;
+    color: #5d6475;
+    cursor: pointer;
+}
+
+.top-links span.active {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification {
+    font-size: 18px;
+    position: relative;
+}
+
+.notification::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: red;
+    position: absolute;
+    right: -2px;
+    top: 0;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    background: #d7a878;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: white;
+    font-weight: bold;
+}
+
+.profile-info {
+    font-size: 10px;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 11px;
+}
+
+/* =========================
+   PAGE
+========================= */
+.page {
+    padding: 24px 28px;
+}
+
+.page-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    background: linear-gradient(110deg, #17287f, #273ba0);
+    border-radius: 12px;
+    min-height: 200px;
+    padding: 32px 30px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -80px;
+    top: -100px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+}
+
+.hero-content {
+    width: 52%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-small {
+    font-size: 12px;
+    margin-bottom: 8px;
+    opacity: .9;
+}
+
+.hero h1 {
+    font-size: 25px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.78);
+    max-width: 350px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.btn {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: white;
+    color: var(--navy);
+}
+
+.btn-blue {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 13px;
+}
+
+.stat-icon.blue { background: var(--sky); }
+.stat-icon.orange { background: var(--orange); }
+.stat-icon.purple { background: var(--purple); }
+.stat-icon.green { background: var(--green); }
+
+.stat-card strong {
+    font-size: 18px;
+    display: block;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* =========================
+   VOICE MATTERS
+========================= */
+.voice {
+    background: #eef6ff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.voice-icon {
+    background: #4b80e8;
+    color: white;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.voice strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.voice span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-header h3 {
+    font-size: 13px;
+}
+
+.card-header p {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* =========================
+   TABLE
+========================= */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #fafbfc;
+    color: #858c9c;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 14px;
+}
+
+td {
+    font-size: 10px;
+    padding: 13px 14px;
+    border-top: 1px solid #f0f1f5;
+    white-space: nowrap;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.status.pending {
+    color: #a66b00;
+    background: #fff3d8;
+}
+
+.status.progress {
+    color: #5940a7;
+    background: #eee9ff;
+}
+
+.status.resolved {
+    color: #178844;
+    background: #ddf8e7;
+}
+
+.priority {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.dot.high { background: var(--red); }
+.dot.medium { background: var(--orange); }
+.dot.low { background: var(--green); }
+
+/* =========================
+   FORM
+========================= */
+.form-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    color: #a2a7b3;
+    font-size: 10px;
+}
+
+.step:not(:last-child)::after {
+    content: "";
+    width: 70px;
+    height: 1px;
+    background: #ddd;
+    margin: 0 15px;
+}
+
+.step-number {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #d8dbe4;
+    display: grid;
+    place-items: center;
+    margin-right: 7px;
+}
+
+.step.active {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.step.active .step-number {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.form-card {
+    padding: 22px;
+}
+
+.form-title {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.form-desc {
+    font-size: 9px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 9px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+label span {
+    color: #a3a7b0;
+    font-weight: normal;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #dfe2e9;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 10px;
+    color: var(--text);
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(39,59,159,.08);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 8px;
+    color: #999;
+    margin-top: 3px;
+}
+
+.upload {
+    height: 75px;
+    border: 1px dashed #cfd4df;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.upload:hover {
+    border-color: var(--blue);
+    background: #fafbff;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+.success-box {
+    max-width: 520px;
+    margin: 50px auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    background: #ddf8e7;
+    color: var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.success-box h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.success-box p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.reference {
+    background: #f4f6fb;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 20px 0;
+}
+
+.reference small {
+    display: block;
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.reference strong {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+/* =========================
+   ADMIN
+========================= */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 18px;
+}
+
+.admin-sidebar {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 15px 10px;
+    min-height: 600px;
+}
+
+.admin-sidebar a {
+    display: block;
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.admin-stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.admin-stat small {
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.admin-stat strong {
+    display: block;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.search {
+    max-width: 180px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+.mobile-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--navy);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.35);
+        z-index: 40;
+    }
+
+    .top-links {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .page {
+        padding: 16px;
+    }
+
+    .stats,
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content {
+        width: 70%;
+    }
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 300px;
+        padding: 25px 20px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .steps {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .step:not(:last-child)::after {
+        width: 25px;
+        margin: 0 7px;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .toolbar {
+        width: 100%;
+    }
+
+    .search {
+        max-width: none;
+        flex: 1;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .success-box {
+        margin: 25px auto;
+        padding: 35px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">🏫</div>
+        <div>
+            <strong>Greenfield</strong>
+            <small>Public School</small>
+        </div>
+    </div>
+
+    <nav class="nav">
+
+        <div class="nav-title">Main Menu</div>
+
+        <a class="active" data-section="dashboard">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a data-section="complaints">
+            <span class="nav-icon">▣</span>
+            My Complaints
+        </a>
+
+        <a data-section="submit">
+            <span class="nav-icon">＋</span>
+            Submit Complaint
+        </a>
+
+        <a data-section="guidelines">
+            <span class="nav-icon">?</span>
+            Guidelines
+        </a>
+
+        <a data-section="contact">
+            <span class="nav-icon">☎</span>
+            Contact
+        </a>
+
+        <div class="nav-title" style="margin-top:20px;">Administration</div>
+
+        <a data-section="admin">
+            <span class="nav-icon">▤</span>
+            Admin Dashboard
+        </a>
+
+    </nav>
+
+    <div class="logout">
+        <a class="nav">
+            <a>↪ &nbsp; Logout</a>
+        </a>
+    </div>
+
+</aside>
+
+<!-- =========================
+     MAIN
+========================= -->
+<main class="main">
+
+<header class="topbar">
+
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+
+    <div class="top-links">
+        <span class="active" data-section="dashboard">Dashboard</span>
+        <span data-section="complaints">My Complaints</span>
+        <span data-section="submit">Submit Complaint</span>
+        <span data-section="guidelines">Guidelines</span>
+        <span data-section="contact">Contact</span>
+    </div>
+
+    <div class="profile">
+        <div class="notification">♧</div>
+        <div class="avatar">AS</div>
+        <div class="profile-info">
+            <strong>Hi, Aarav</strong>
+            Class 10-B
+        </div>
+    </div>
+
+</header>
+
+<div class="page">
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+<section id="dashboard" class="section active">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-small">We're here to</div>
+
+            <h1>
+                Make Our School<br>
+                Better, Together.
+            </h1>
+
+            <p>
+                Report issues, track progress and help us
+                create a safer and better learning environment.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary" data-section="submit">
+                    ＋ Submit a Complaint
+                </button>
+
+                <button class="btn btn-primary" data-section="complaints">
+                    View My Complaints
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">▣</div>
+            <div>
+                <strong>24</strong>
+                <span>Total Complaints</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">◷</div>
+            <div>
+                <strong>7</strong>
+                <span>Pending</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">◉</div>
+            <div>
+                <strong>9</strong>
+                <span>In Progress</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <strong>8</strong>
+                <span>Resolved</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="voice">
+
+        <div class="voice-icon">♥</div>
+
+        <div>
+            <strong>Your Voice Matters</strong>
+            <span>
+                All complaints are reviewed seriously and addressed promptly.
+            </span>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header">
+            <div>
+                <h3>Recent Complaints</h3>
+                <p>Track the latest complaints you've submitted.</p>
+            </div>
+
+            <button class="btn btn-outline" data-section="complaints">
+                View All
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SUBMIT COMPLAINT
+========================= -->
+<section id="submit" class="section">
+
+    <div class="form-container">
+
+        <div class="steps">
+
+            <div class="step active">
+                <span class="step-number">1</span>
+                Fill Details
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                Review
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                Confirmation
+            </div>
+
+        </div>
+
+        <div class="card form-card">
+
+            <h2 class="form-title">Submit a Complaint</h2>
+
+            <p class="form-desc">
+                Provide the details below to report the issue.
+            </p>
+
+            <form id="complaintForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Student Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            value="Aarav Sharma"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Class</label>
+                        <select id="studentClass">
+                            <option>10-B</option>
+                            <option>10-A</option>
+                            <option>9-A</option>
+                            <option>9-B</option>
+                            <option>8-A</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Category</label>
+                        <select id="category">
+                            <option>Classroom Issue</option>
+                            <option>Maintenance</option>
+                            <option>Infrastructure</option>
+                            <option>Hygiene</option>
+                            <option>Safety</option>
+                            <option>Transport</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Priority <span>(Optional)</span></label>
+                        <select id="priority">
+                            <option>High</option>
+                            <option selected>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter complaint title"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label>Description</label>
+                        <textarea
+                            id="description"
+                            maxlength="500"
+                            placeholder="Describe the issue in detail..."
+                            required
+                        ></textarea>
+
+                        <div class="char-count">
+                            <span id="charCount">0</span>/500
+                        </div>
+                    </div>
+
+                    <div class="field full">
+
+                        <label>Upload Photo <span>(Optional)</span></label>
+
+                        <label class="upload">
+                            ＋ &nbsp; Add another photo
+                            <input
+                                type="file"
+                                id="photo"
+                                accept="image/*"
+                                hidden
+                            >
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        data-section="dashboard"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-blue"
+                    >
+                        Review Complaint →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MY COMPLAINTS
+========================= -->
+<section id="complaints" class="section">
+
+    <h1 class="page-title">My Complaints</h1>
+
+    <p class="page-subtitle">
+        Track and view all your submitted complaints.
+    </p>
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <div>
+                <h3>Complaint History</h3>
+                <p>All complaints submitted by Aarav Sharma</p>
+            </div>
+
+            <div class="toolbar">
+
+                <input
+                    class="search"
+                    id="complaintSearch"
+                    placeholder="Search complaint..."
+                >
+
+                <select id="statusFilter">
+                    <option>All Status</option>
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintsTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SUCCESS
+========================= -->
+<section id="success" class="section">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Complaint Submitted!</h2>
+
+        <p>
+            Thank you for helping us improve our school.
+        </p>
+
+        <div class="reference">
+
+            <small>Reference ID</small>
+
+            <strong id="referenceId">
+                CMP-2025-00025
+            </strong>
+
+        </div>
+
+        <p>
+            ✓ We have received your complaint and it is now under review.
+        </p>
+
+        <br>
+
+        <button
+            class="btn btn-blue"
+            data-section="complaints"
+        >
+            Go to My Complaints
+        </button>
+
+        <br><br>
+
+        <button
+            class="btn btn-outline"
+            data-section="dashboard"
+        >
+            Back to Dashboard
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ADMIN DASHBOARD
+========================= -->
+<section id="admin" class="section">
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <strong style="font-size:12px;">
+                Greenfield
+            </strong>
+
+            <div style="height:20px;"></div>
+
+            <a class="active">▣ Dashboard</a>
+            <a>▤ All Complaints</a>
+            <a>＋ Add Update</a>
+            <a>◈ Categories</a>
+            <a>♙ Users</a>
+            <a>▥ Reports</a>
+            <a>⚙ Settings</a>
+
+        </aside>
+
+        <div class="admin-main">
+
+            <div style="margin-bottom:15px;">
+                <h1 class="page-title">All Complaints</h1>
+                <p class="page-subtitle">
+                    Review and manage student complaints.
+                </p>
+            </div>
+
+            <div class="admin-stats">
+
+                <div class="admin-stat">
+                    <small>Total Complaints</small>
+                    <strong>24</strong>
+                </div>
+
+                <div class="admin-stat">
+                    <small>Pending</small>
+                    <strong style="color:#e79a13;">7</strong>
+                </div>
+
+                <div class="admin-stat">
+                    <small>In Progress</small>
+                    <strong style="color:#7149bd;">9</strong>
+                </div>
+
+                <div class="admin-stat">
+                    <small>Resolved</small>
+                    <strong style="color:#20a858;">8</strong>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3>Complaint Management</h3>
+
+                    <div class="toolbar">
+                        <select>
+                            <option>All Categories</option>
+                            <option>Maintenance</option>
+                            <option>Infrastructure</option>
+                            <option>Hygiene</option>
+                        </select>
+
+                        <button class="btn btn-blue">
+                            Filter
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GUIDELINES
+========================= -->
+<section id="guidelines" class="section">
+
+    <h1 class="page-title">Complaint Guidelines</h1>
+
+    <p class="page-subtitle">
+        Please follow these guidelines when submitting a complaint.
+    </p>
+
+    <div class="card" style="padding:25px;">
+
+        <h3 style="font-size:14px;margin-bottom:15px;">
+            How to submit an effective complaint
+        </h3>
+
+        <div style="line-height:2;font-size:11px;color:#687083;">
+            <p>✓ Clearly describe the problem.</p>
+            <p>✓ Include the exact location whenever possible.</p>
+            <p>✓ Select the appropriate category.</p>
+            <p>✓ Use the priority level responsibly.</p>
+            <p>✓ Upload photographs when they help explain the issue.</p>
+            <p>✓ Do not submit offensive or inappropriate content.</p>
+            <p>✓ Check your complaint status regularly.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+<section id="contact" class="section">
+
+    <h1 class="page-title">Contact</h1>
+
+    <p class="page-subtitle">
+        Need help? Contact the school administration.
+    </p>
+
+    <div class="stats">
+
+        <div class="card" style="padding:22px;">
+            <strong style="font-size:13px;">School Office</strong>
+            <p style="font-size:10px;color:#788096;margin-top:8px;">
+                Monday - Friday<br>
+                8:00 AM - 4:00 PM
+            </p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+            <strong style="font-size:13px;">Email</strong>
+            <p style="font-size:10px;color:#788096;margin-top:8px;">
+                support@greenfield.edu
+            </p>
+        </div>
+
+        <div class="card" style="padding:22px;">
+            <strong style="font-size:13px;">Phone</strong>
+            <p style="font-size:10px;color:#788096;margin-top:8px;">
+                +1 555 010 2025
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+
+<script>
+/* =========================
+   SAMPLE DATA
+========================= */
+
+let complaints = [
+    {
+        id: "CMP-2025-00025",
+        title: "Broken Chair in Room 203",
+        category: "Classroom Issue",
+        priority: "High",
+        status: "Pending",
+        date: "12 May 2025",
+        student: "Aarav Sharma"
+    },
+    {
+        id: "CMP-2025-00024",
+        title: "Water Leakage in Corridor",
+        category: "Maintenance",
+        priority: "Medium",
+        status: "Resolved",
+        date: "10 May 2025",
+        student: "Riya Patel"
+    },
+    {
+        id: "CMP-2025-00023",
+        title: "Flickering Lights in Lab",
+        category: "Electrical Issue",
+        priority: "High",
+        status: "In Progress",
+        date: "08 May 2025",
+        student: "Kabir Singh"
+    },
+    {
+        id: "CMP-2025-00022",
+        title: "Broken Window in Library",
+        category: "Infrastructure",
+        priority: "Medium",
+        status: "Resolved",
+        date: "05 May 2025",
+        student: "Sara Ali"
+    },
+    {
+        id: "CMP-2025-00021",
+        title: "Dirty Washroom (2nd Floor)",
+        category: "Hygiene",
+        priority: "Low",
+        status: "Resolved",
+        date: "05 May 2025",
+        student: "Arjun Mehta"
+    }
+];
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+const sections = document.querySelectorAll(".section");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+function showSection(id) {
+
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const target = document.getElementById(id);
+
+    if (target) {
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll("[data-section]").forEach(item => {
+        item.classList.remove("active");
+
+        if (item.dataset.section === id) {
+            item.classList.add("active");
+        }
+    });
+
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+document.addEventListener("click", function(e) {
+
+    const target = e.target.closest("[data-section]");
+
+    if (!target) return;
+
+    const section = target.dataset.section;
+
+    if (section) {
+        showSection(section);
+    }
+});
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+document.getElementById("mobileMenu").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+
+/* =========================
+   STATUS BADGE
+========================= */
+
+function statusHTML(status) {
+
+    let className = "pending";
+
+    if (status === "Resolved") {
+        className = "resolved";
+    }
+
+    if (status === "In Progress") {
+        className = "progress";
+    }
+
+    return `<span class="status ${className}">${status}</span>`;
+}
+
+
+/* =========================
+   PRIORITY
+========================= */
+
+function priorityHTML(priority) {
+
+    let cls = priority.toLowerCase();
+
+    return `
+        <span class="priority">
+            <span class="dot ${cls}"></span>
+            ${priority}
+        </span>
+    `;
+}
+
+
+/* =========================
+   RENDER RECENT
+========================= */
+
+function renderRecent() {
+
+    const table = document.getElementById("recentTable");
+
+    table.innerHTML = complaints
+        .slice(0, 5)
+        .map(c => `
+            <tr>
+                <td>${c.id}</td>
+                <td>${c.title}</td>
+                <td>${c.category}</td>
+                <td>${priorityHTML(c.priority)}</td>
+                <td>${statusHTML(c.status)}</td>
+            </tr>
+        `)
+        .join("");
+}
+
+
+/* =========================
+   RENDER COMPLAINTS
+========================= */
+
+function renderComplaints() {
+
+    const table = document.getElementById("complaintsTable");
+
+    const search =
+        document.getElementById("complaintSearch").value.toLowerCase();
+
+    const filter =
+        document.getElementById("statusFilter").value;
+
+    const filtered = complaints.filter(c => {
+
+        const matchesSearch =
+            c.title.toLowerCase().includes(search) ||
+            c.id.toLowerCase().includes(search) ||
+            c.category.toLowerCase().includes(search);
+
+        const matchesStatus =
+            filter === "All Status" ||
+            c.status === filter;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    table.innerHTML = filtered.map(c => `
+        <tr>
+
+            <td>${c.id}</td>
+
+            <td>
+                <strong>${c.title}</strong>
+            </td>
+
+            <td>${c.category}</td>
+
+            <td>${priorityHTML(c.priority)}</td>
+
+            <td>${statusHTML(c.status)}</td>
+
+            <td>${c.date}</td>
+
+            <td>
+                <button
+                    class="btn btn-outline"
+                    onclick="viewComplaint('${c.id}')"
+                >
+                    View
+                </button>
+            </td>
+
+        </tr>
+    `).join("");
+
+    if (!filtered.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7"
+                    style="text-align:center;padding:30px;color:#888;">
+                    No complaints found.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+/* =========================
+   ADMIN TABLE
+========================= */
+
+function renderAdmin() {
+
+    const table = document.getElementById("adminTable");
+
+    table.innerHTML = complaints.map(c => `
+        <tr>
+
+            <td>${c.id}</td>
+
+            <td>${c.title}</td>
+
+            <td>${c.student}</td>
+
+            <td>${c.category}</td>
+
+            <td>${priorityHTML(c.priority)}</td>
+
+            <td>${statusHTML(c.status)}</td>
+
+            <td>${c.date}</td>
+
+        </tr>
+    `).join("");
+}
+
+
+/* =========================
+   VIEW COMPLAINT
+========================= */
+
+function viewComplaint(id) {
+
+    const complaint = complaints.find(c => c.id === id);
+
+    if (!complaint) return;
+
+    alert(
+        "Complaint Details\n\n" +
+        "Reference: " + complaint.id + "\n" +
+        "Title: " + complaint.title + "\n" +
+        "Category: " + complaint.category + "\n" +
+        "Priority: " + complaint.priority + "\n" +
+        "Status: " + complaint.status
+    );
+}
+
+
+/* =========================
+   FORM CHARACTER COUNTER
+========================= */
+
+const description = document.getElementById("description");
+const charCount = document.getElementById("charCount");
+
+description.addEventListener("input", () => {
+
+    charCount.textContent = description.value.length;
+
+});
+
+
+/* =========================
+   FORM SUBMISSION
+========================= */
+
+document
+    .getElementById("complaintForm")
+    .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const title =
+            document.getElementById("title").value.trim();
+
+        const category =
+            document.getElementById("category").value;
+
+        const priority =
+            document.getElementById("priority").value;
+
+        const student =
+            document.getElementById("studentName").value;
+
+        if (!title || !description.value.trim()) {
+
+            alert("Please fill in all required fields.");
+
+            return;
+        }
+
+        const nextNumber =
+            25 + complaints.length - 5;
+
+        const id =
+            "CMP-2025-" +
+            String(nextNumber).padStart(5, "0");
+
+        const today = new Date();
+
+        const date =
+            today.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+        const newComplaint = {
+
+            id: id,
+
+            title: title,
+
+            category: category,
+
+            priority: priority,
+
+            status: "Pending",
+
+            date: date,
+
+            student: student
+
+        };
+
+        complaints.unshift(newComplaint);
+
+        document.getElementById("referenceId").textContent = id;
+
+        this.reset();
+
+        document.getElementById("studentName").value =
+            "Aarav Sharma";
+
+        document.getElementById("studentClass").value =
+            "10-B";
+
+        charCount.textContent = "0";
+
+        renderRecent();
+        renderComplaints();
+        renderAdmin();
+
+        showSection("success");
+
+    });
+
+
+/* =========================
+   SEARCH / FILTER
+========================= */
+
+document
+    .getElementById("complaintSearch")
+    .addEventListener("input", renderComplaints);
+
+document
+    .getElementById("statusFilter")
+    .addEventListener("change", renderComplaints);
+
+
+/* =========================
+   INITIAL RENDER
+========================= */
+
+renderRecent();
+renderComplaints();
+renderAdmin();
+
+</script>
+
+</body>
+</html>

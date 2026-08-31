@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | Greenfield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-mark">G</div>
+
+            <div>
+                <strong>Greenfield</strong>
+                <small>Public School</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="index.html" class="nav-item">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="complaints.html" class="nav-item active">
+                <span>▣</span> My Complaints
+            </a>
+
+            <a href="submit.html" class="nav-item">
+                <span>＋</span> Submit Complaint
+            </a>
+
+            <a href="guidelines.html" class="nav-item">
+                <span>?</span> Guidelines
+            </a>
+
+            <a href="contact.html" class="nav-item">
+                <span>☎</span> Contact
+            </a>
+
+            <p class="nav-heading admin-heading">
+                ADMINISTRATION
+            </p>
+
+            <a href="admin.html" class="nav-item">
+                <span>▤</span> Admin Dashboard
+            </a>
+
+        </nav>
+
+        <a href="#" class="logout">↪ &nbsp; Logout</a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="top-navigation">
+
+                <a href="index.html">Dashboard</a>
+
+                <a href="complaints.html" class="active">
+                    My Complaints
+                </a>
+
+                <a href="submit.html">
+                    Submit Complaint
+                </a>
+
+                <a href="guidelines.html">
+                    Guidelines
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="user-area">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">AS</div>
+
+                <div class="user-info">
+                    <strong>Hi, Aarav</strong>
+                    <small>Class 10-B</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <h1 class="page-title">
+                My Complaints
+            </h1>
+
+            <p class="page-subtitle">
+                Track and view all your submitted complaints.
+            </p>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>Complaint History</h3>
+
+                        <p>
+                            Track your submitted complaints.
+                        </p>
+
+                    </div>
+
+
+                    <div class="filters">
+
+                        <input
+                            type="text"
+                            id="searchComplaint"
+                            placeholder="Search complaint..."
+                        >
+
+                        <select id="statusFilter">
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="In Progress">
+                                In Progress
+                            </option>
+
+                            <option value="Resolved">
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="complaintsTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>CMP-2025-00025</td>
+
+                                <td>
+                                    Broken Chair in Room 203
+                                </td>
+
+                                <td>
+                                    Classroom Issue
+                                </td>
+
+                                <td>
+                                    <span class="priority high">
+                                        ● High
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+                                    12 May 2025
+                                </td>
+
+                                <td>
+                                    <button
+                                        class="table-action"
+                                        onclick="showComplaint('CMP-2025-00025')"
+                                    >
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00024</td>
+
+                                <td>
+                                    Water Leakage in Corridor
+                                </td>
+
+                                <td>
+                                    Maintenance
+                                </td>
+
+                                <td>
+                                    <span class="priority medium">
+                                        ● Medium
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    10 May 2025
+                                </td>
+
+                                <td>
+                                    <button
+                                        class="table-action"
+                                        onclick="showComplaint('CMP-2025-00024')"
+                                    >
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00023</td>
+
+                                <td>
+                                    Flickering Lights in Lab
+                                </td>
+
+                                <td>
+                                    Electrical Issue
+                                </td>
+
+                                <td>
+                                    <span class="priority high">
+                                        ● High
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status progress">
+                                        In Progress
+                                    </span>
+                                </td>
+
+                                <td>
+                                    08 May 2025
+                                </td>
+
+                                <td>
+                                    <button
+                                        class="table-action"
+                                        onclick="showComplaint('CMP-2025-00023')"
+                                    >
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00022</td>
+
+                                <td>
+                                    Broken Window in Library
+                                </td>
+
+                                <td>
+                                    Infrastructure
+                                </td>
+
+                                <td>
+                                    <span class="priority medium">
+                                        ● Medium
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    05 May 2025
+                                </td>
+
+                                <td>
+                                    <button class="table-action">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>CMP-2025-00021</td>
+
+                                <td>
+                                    Dirty Washroom
+                                </td>
+
+                                <td>
+                                    Hygiene
+                                </td>
+
+                                <td>
+                                    <span class="priority low">
+                                        ● Low
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+                                </td>
+
+                                <td>
+                                    05 May 2025
+                                </td>
+
+                                <td>
+                                    <button class="table-action">
+                                        View
+                                    </button>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

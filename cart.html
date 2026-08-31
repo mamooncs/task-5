@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CampusBite | Cart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>
+                CampusBite
+            </span>
+
+        </a>
+
+
+        <nav class="navbar">
+
+            <a href="index.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-house"></i>
+                Home
+
+            </a>
+
+
+            <a href="menu.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-burger"></i>
+                Menu
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-link active cart-link">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart
+
+                <span class="cart-count">
+                    0
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="student-profile">
+
+            <div class="avatar">
+                A
+            </div>
+
+            <span>
+                Ali
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- CART -->
+
+<section class="page-section">
+
+    <div class="container">
+
+
+        <div class="page-heading">
+
+            <span class="section-label">
+                YOUR ORDER
+            </span>
+
+            <h1>
+                Shopping Cart
+            </h1>
+
+            <p>
+                Review your items before checkout.
+            </p>
+
+        </div>
+
+
+        <div class="cart-layout">
+
+
+            <!-- ITEMS -->
+
+            <div>
+
+                <div id="cart-items">
+
+                    <!-- JavaScript -->
+
+                </div>
+
+
+                <div class="empty-cart"
+                     id="empty-cart">
+
+                    <div class="empty-cart-icon">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </div>
+
+                    <h2>
+                        Your cart is empty
+                    </h2>
+
+                    <p>
+                        Add something delicious from the menu.
+                    </p>
+
+                    <a href="menu.html"
+                       class="primary-btn">
+
+                        Browse Menu
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <aside class="order-summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Items
+                    </span>
+
+                    <strong id="summary-items">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="summary-subtotal">
+                        Rs. 0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Service fee
+                    </span>
+
+                    <strong>
+                        Rs. 0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="summary-total">
+                        Rs. 0
+                    </strong>
+
+                </div>
+
+
+                <a href="checkout.html"
+                   class="checkout-btn"
+                   id="checkout-button">
+
+                    Continue to Checkout
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+                <p class="pickup-note">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    Pickup during school break
+
+                </p>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-bottom-nav">
+
+    <a href="index.html"
+       class="mobile-nav-item">
+
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+
+    </a>
+
+
+    <a href="menu.html"
+       class="mobile-nav-item">
+
+        <i class="fa-solid fa-burger"></i>
+        <span>Menu</span>
+
+    </a>
+
+
+    <a href="cart.html"
+       class="mobile-nav-item active">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+
+    </a>
+
+</nav>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
